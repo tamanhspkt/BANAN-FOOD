@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banan Food - Ăn sạch</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#f4f8ed;
+      color:#234b1f;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .logo{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .logo img{
+      width:220px;
+      border-radius:20px;
+    }
+
+    h1{
+      text-align:center;
+      color:#1f6b2e;
+    }
+
+    .product{
+      background:white;
+      border-radius:20px;
+      padding:20px;
+      margin-bottom:25px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .product img{
+      width:100%;
+      border-radius:15px;
+    }
+
+    .price{
+      font-size:24px;
+      color:#2f8f3b;
+      font-weight:bold;
+      margin-top:10px;
+    }
+
+    form{
+      background:#1f6b2e;
+      color:white;
+      padding:25px;
+      border-radius:25px;
+      margin-top:40px;
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      margin-top:10px;
+      margin-bottom:20px;
+      font-size:16px;
+      box-sizing:border-box;
+    }
+
+    button{
+      background:#ffe36d;
+      color:#234b1f;
+      border:none;
+      padding:16px;
+      width:100%;
+      border-radius:15px;
+      font-size:20px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .bank{
+      background:white;
+      color:#234b1f;
+      padding:20px;
+      border-radius:20px;
+      margin-bottom:25px;
+    }
+
+    .bank img{
+      width:100%;
+      max-width:320px;
+      display:block;
+      margin:auto;
+      border-radius:20px;
+    }
+
+    .success{
+      text-align:center;
+      font-size:22px;
+      margin-top:20px;
+      display:none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">
+    <img src="LOGO_LINK_HERE">
+  </div>
+
+  <h1>BANAN FOOD - TÂM ANH - ĂN SẠCH</h1>
+
+  <div class="product">
+    <img src="https://drive.google.com/thumbnail?id=1">
+    <h2>Mì chuối xanh</h2>
+    <div class="price">220.000đ/kg</div>
+  </div>
+
+  <div class="product">
+    <img src="https://drive.google.com/thumbnail?id=2">
+    <h2>Snack chuối sấy giòn không tẩm đường</h2>
+    <div class="price">290.000đ/kg</div>
+  </div>
+
+  <div class="product">
+    <img src="https://drive.google.com/thumbnail?id=3">
+    <h2>Bột chuối xanh hộp nhựa 400gr</h2>
+    <div class="price">200.000đ</div>
+  </div>
+
+  <div class="product">
+    <img src="https://drive.google.com/thumbnail?id=4">
+    <h2>Bột chuối xanh hộp giấy 400gr</h2>
+    <div class="price">250.000đ</div>
+  </div>
+
+  <div class="product">
+    <img src="https://drive.google.com/thumbnail?id=5">
+    <h2>Bột chuối xanh hộp mini 200gr</h2>
+    <div class="price">130.000đ</div>
+  </div>
+
+  <form id="orderForm">
+
+    <h2>ĐẶT HÀNG</h2>
+
+    <input type="text" name="name" placeholder="Họ và tên" required>
+
+    <input type="text" name="phone" placeholder="Số điện thoại" required>
+
+    <textarea name="address" placeholder="Địa chỉ nhận hàng" required></textarea>
+
+    <select name="product" required>
+      <option value="">Chọn sản phẩm</option>
+      <option>Mì chuối xanh</option>
+      <option>Snack chuối sấy giòn</option>
+      <option>Bột chuối xanh hộp nhựa</option>
+      <option>Bột chuối xanh hộp giấy 400gr</option>
+      <option>Bột chuối xanh mini 200gr</option>
+    </select>
+
+    <input type="text" name="quantity" placeholder="Số lượng">
+
+    <div class="bank">
+
+      <h2>THANH TOÁN TRƯỚC</h2>
+
+      <p><b>Ngân hàng:</b> TPBank</p>
+
+      <p><b>Chủ tài khoản:</b> HỘ KINH DOANH NÔNG SẢN VIỆT</p>
+
+      <p><b>Số tài khoản:</b> 0975 227 4153</p>
+
+      <img src="QR_LINK_HERE">
+
+      <p style="text-align:center;margin-top:15px;">
+        Vui lòng chuyển khoản và upload bill bên dưới
+      </p>
+
+    </div>
+
+    <input type="file" name="bill" accept="image/*" required>
+
+    <textarea name="note" placeholder="Ghi chú thêm"></textarea>
+
+    <button type="submit">GỬI ĐƠN HÀNG</button>
+
+    <div class="success" id="successMessage">
+      Đặt hàng thành công 😄
+    </div>
+
+  </form>
+
+</div>
+
+<script>
+
+const scriptURL = "DÁN_LINK_APPS_SCRIPT_CỦA_BẠN";
+
+document.getElementById("orderForm")
+.addEventListener("submit", async function(e){
+
+  e.preventDefault();
+
+  const form = e.target;
+
+  const formData = new FormData(form);
+
+  const file = formData.get("bill");
+
+  const reader = new FileReader();
+
+  reader.readAsDataURL(file);
+
+  reader.onload = async function(){
+
+    const payload = {
+      name: formData.get("name"),
+      phone: formData.get("phone"),
+      address: formData.get("address"),
+      product: formData.get("product"),
+      quantity: formData.get("quantity"),
+      note: formData.get("note"),
+      billImage: reader.result
+    };
+
+    await fetch(scriptURL,{
+      method:"POST",
+      body:JSON.stringify(payload)
+    });
+
+    document.getElementById("successMessage").style.display = "block";
+
+    form.reset();
+
+  };
+
+});
+
+</script>
+
+</body>
+</html>
